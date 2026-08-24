@@ -80,7 +80,7 @@ func Populate(targets ...any) Option {
 		switch t := t.(type) {
 		case annotated:
 			rt = reflect.TypeOf(t.Target)
-			tag = reflect.StructTag(t.ParamTags[0])
+			tag = reflect.StructTag(t.ParamTags[1])
 			targets[i] = t.Target
 		default:
 			rt = reflect.TypeOf(t)
