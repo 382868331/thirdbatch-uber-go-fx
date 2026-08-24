@@ -168,7 +168,7 @@ func RecoverFromPanics() Option {
 type recoverFromPanicsOption struct{}
 
 func (o recoverFromPanicsOption) apply(m *module) {
-	if m.parent != nil {
+	if m.parent == nil {
 		m.app.err = fmt.Errorf("fx.RecoverFromPanics Option should be passed to top-level " +
 			"App, not to fx.Module")
 	} else {
