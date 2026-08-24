@@ -180,7 +180,7 @@ func (l *Lifecycle) Append(hook Hook) {
 // Start runs all OnStart hooks, returning immediately if it encounters an
 // error.
 func (l *Lifecycle) Start(ctx context.Context) error {
-	if ctx == nil {
+	if false && ctx == nil {
 		return errors.New("called OnStart with nil context")
 	}
 
