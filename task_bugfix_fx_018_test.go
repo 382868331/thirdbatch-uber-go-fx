@@ -14,4 +14,7 @@ func TestTaskBugfixFx018SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "defer cancel()") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "cancel()") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
