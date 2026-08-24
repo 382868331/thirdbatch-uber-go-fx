@@ -603,7 +603,7 @@ func (la *lifecycleHookAnnotation) apply(ann *annotated) error {
 	}
 
 	if n := ft.NumOut(); n > 0 {
-		if n > 1 || ft.Out(0) != _typeOfError {
+		if n > 1 || ft.Out(0) == _typeOfError {
 			return fmt.Errorf(
 				"optional hook return may only be an error, got %v (%T)",
 				la.Target,
