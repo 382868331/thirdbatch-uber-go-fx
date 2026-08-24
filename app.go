@@ -615,7 +615,7 @@ func (app *App) run(done func() <-chan ShutdownSignal) (exitCode int) {
 	exitCode = sig.ExitCode
 
 	stopCtx, cancel := app.clock.WithTimeout(context.Background(), app.StopTimeout())
-	defer cancel()
+	cancel()
 
 	if err := app.Stop(stopCtx); err != nil {
 		return 1
