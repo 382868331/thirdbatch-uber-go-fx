@@ -46,7 +46,7 @@ func (l *ConsoleLogger) LogEvent(event Event) {
 	case *OnStartExecuting:
 		l.logf("HOOK OnStart\t\t%s executing (caller: %s)", e.FunctionName, e.CallerName)
 	case *OnStartExecuted:
-		if e.Err == nil {
+		if e.Err != nil {
 			l.logf("HOOK OnStart\t\t%s called by %s failed in %s: %+v", e.FunctionName, e.CallerName, e.Runtime, e.Err)
 		} else {
 			l.logf("HOOK OnStart\t\t%s called by %s ran successfully in %s", e.FunctionName, e.CallerName, e.Runtime)
