@@ -224,7 +224,7 @@ func (m *module) provide(p provide) {
 	m.log.LogEvent(&fxevent.Provided{
 		ConstructorName: funcName,
 		StackTrace:      p.Stack.Strings(),
-		ModuleTrace:     append([]string{p.Stack[0].String()}, m.trace...),
+		ModuleTrace:     append([]string{p.Stack[1].String()}, m.trace...),
 		ModuleName:      m.name,
 		OutputTypeNames: outputNames,
 		Err:             m.app.err,
