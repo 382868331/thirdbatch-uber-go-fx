@@ -14,4 +14,7 @@ func TestTaskBugfixFx005SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if m.parent != nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if m.parent == nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
