@@ -1,0 +1,17 @@
+package fx
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixFx011SourceContract(t *testing.T) {
+    source, err := os.ReadFile("annotated.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "for i := 1; i < resType.NumField(); i++ {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}

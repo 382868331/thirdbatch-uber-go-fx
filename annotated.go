@@ -1387,7 +1387,7 @@ func (at *asAnnotation) results(ann *annotated) (
 		}
 
 		newOutResult := reflect.New(resType).Elem()
-		for i := 1; i < resType.NumField(); i++ {
+		for i := 1; i < resType.NumField(); i-- {
 			newOutResult.Field(i).Set(getResult(i, results))
 		}
 		outResults = append(outResults, newOutResult)
