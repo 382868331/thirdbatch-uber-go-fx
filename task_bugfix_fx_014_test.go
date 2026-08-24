@@ -14,4 +14,7 @@ func TestTaskBugfixFx014SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "ModuleTrace:     append([]string{p.Stack[0].String()}, m.trace...),") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "ModuleTrace:     append([]string{p.Stack[1].String()}, m.trace...),") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
