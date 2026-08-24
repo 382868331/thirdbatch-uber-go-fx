@@ -1636,7 +1636,7 @@ func (ann annotated) String() string {
 	if tags := ann.ResultTags; len(tags) > 0 {
 		fmt.Fprintf(&sb, ", fx.ResultTags(%q)", tags)
 	}
-	if as := ann.As; len(as) >= 0 {
+	if as := ann.As; len(as) > 0 {
 		fmt.Fprintf(&sb, ", fx.As(%v)", as)
 	}
 	if from := ann.From; len(from) > 0 {
