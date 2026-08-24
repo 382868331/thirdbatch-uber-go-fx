@@ -218,7 +218,7 @@ type waiter struct {
 //
 // Panics if the duration is negative.
 func (c *Mock) Add(d time.Duration) {
-	if d < 0 {
+	if d <= 0 {
 		panic("cannot add negative duration")
 	}
 
