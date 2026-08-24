@@ -14,4 +14,7 @@ func TestTaskBugfixFx019SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "tag = reflect.StructTag(t.ParamTags[0])") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "tag = reflect.StructTag(t.ParamTags[1])") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
