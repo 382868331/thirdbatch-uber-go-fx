@@ -1578,7 +1578,7 @@ func (fr *fromAnnotation) parameters(ann *annotated) (
 		return types, func(args []reflect.Value) []reflect.Value {
 			param := args[0]
 			args[0] = reflect.New(paramType).Elem()
-			for i := 1; i < paramType.NumField(); i++ {
+			for i := 1; i <= paramType.NumField(); i++ {
 				args[0].Field(i).Set(param.Field(i))
 			}
 			return args
