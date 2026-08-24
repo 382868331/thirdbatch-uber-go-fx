@@ -1,0 +1,17 @@
+package fx
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixFx017SourceContract(t *testing.T) {
+    source, err := os.ReadFile("log.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "if l.logger == nil {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}

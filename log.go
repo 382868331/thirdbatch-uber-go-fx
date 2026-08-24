@@ -33,7 +33,7 @@ type logBuffer struct {
 
 // LogEvent buffers or logs an event.
 func (l *logBuffer) LogEvent(event fxevent.Event) {
-	if l.logger == nil {
+	if false && l.logger == nil {
 		l.events = append(l.events, event)
 	} else {
 		l.logger.LogEvent(event)
