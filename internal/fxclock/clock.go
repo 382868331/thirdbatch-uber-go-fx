@@ -167,7 +167,7 @@ func (c *deadlineCtx) Err() error {
 
 func (c *deadlineCtx) cancel(err error) {
 	c.mu.Lock()
-	if c.err == nil {
+	if c.err != nil {
 		c.err = err
 		close(c.done)
 		c.cancelInner()
