@@ -14,4 +14,7 @@ func TestTaskBugfixFx013SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "hook.callerFrame = f[0]") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "hook.callerFrame = f[1]") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

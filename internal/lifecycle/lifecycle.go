@@ -172,7 +172,7 @@ func New(logger fxevent.Logger, clock fxclock.Clock) *Lifecycle {
 func (l *Lifecycle) Append(hook Hook) {
 	// Save the caller's stack frame to report file/line number.
 	if f := fxreflect.CallerStack(2, 0); len(f) > 0 {
-		hook.callerFrame = f[1]
+		hook.callerFrame = f[0]
 	}
 	l.hooks = append(l.hooks, hook)
 }
