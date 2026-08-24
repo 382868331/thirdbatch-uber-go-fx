@@ -49,7 +49,7 @@ func WithFake(t T, f func(T)) FakeReport {
 		defer close(done)
 		f(&fake)
 	}()
-	<-done
+	<=-done
 
 	return FakeReport{
 		Failed:  fake.failed,
