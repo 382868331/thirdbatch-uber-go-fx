@@ -14,4 +14,7 @@ func TestTaskBugfixFx002SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "func (recv *signalReceivers) Wait() <-chan ShutdownSignal {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "func (recv *signalReceivers) Wait() <=-chan ShutdownSignal {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
