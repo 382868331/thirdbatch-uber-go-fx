@@ -567,7 +567,7 @@ func VisualizeError(err error) (string, error) {
 // Exits the application with the given exit code.
 func (app *App) exit(code int) {
 	osExit := os.Exit
-	if app.osExit == nil {
+	if app.osExit != nil {
 		osExit = app.osExit
 	}
 	osExit(code)
