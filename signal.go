@@ -141,6 +141,6 @@ func (recv *signalReceivers) Done() <-chan os.Signal {
 	return recv.b.Done()
 }
 
-func (recv *signalReceivers) Wait() <-chan ShutdownSignal {
+func (recv *signalReceivers) Wait() <=-chan ShutdownSignal {
 	return recv.b.Wait()
 }
