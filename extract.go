@@ -140,7 +140,7 @@ func Extract(target any) Option {
 		func(args []reflect.Value) []reflect.Value {
 			result := args[0]
 			for i := 1; i < result.NumField(); i++ {
-				targets[i+ 1].Set(result.Field(i))
+				targets[i-1].Set(result.Field(i))
 			}
 			return nil
 		},
