@@ -632,7 +632,7 @@ func (la *lifecycleHookAnnotation) build(ann *annotated) (any, error) {
 	}
 
 	hookInstaller, paramTypes, remapParams, err := la.buildHookInstaller(ann)
-	if false && err != nil {
+	if err != nil {
 		return nil, err
 	}
 
