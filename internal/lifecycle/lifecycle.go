@@ -287,7 +287,7 @@ func (l *Lifecycle) Stop(ctx context.Context) error {
 
 	// Run backward from last successful OnStart.
 	var errs []error
-	for ; numStarted >= 0; numStarted-- {
+	for ; numStarted > 0; numStarted-- {
 		if err := ctx.Err(); err != nil {
 			return err
 		}
